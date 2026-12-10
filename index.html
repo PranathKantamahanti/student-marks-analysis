@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="EduAnalytics Pro — Student Academic Performance Analysis System with trend tracking, rankings, and detailed reports." />
+  <meta name="theme-color" content="#080f28" />
+  <meta name="color-scheme" content="light dark" />
+  <!-- Open Graph (looks great when shared as link) -->
+  <meta property="og:title" content="EduAnalytics Pro" />
+  <meta property="og:description" content="Student Marks Analysis System — track performance, trends and rankings." />
+  <meta property="og:type" content="website" />
+  <!-- Chrome file:// compatibility: allow local media autoplay -->
+  <meta http-equiv="Feature-Policy" content="autoplay *" />
+  <title>EduAnalytics Pro — Student Marks Analysis System</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/kinetic-profile.css" />
+  <link rel="stylesheet" href="css/portfolio.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=Syncopate:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+<!-- ── AMBIENT ORBS ── -->
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<!-- ── PARTICLE CANVAS ── -->
+<canvas id="particleCanvas"></canvas>
+
+<!-- ── PAGE TRANSITION FLASH ── -->
+<div class="page-transition" id="pageTransition"></div>
+
+<!-- ── LOADER ── -->
+<div id="loader">
+  <div class="loader-inner" style="position:relative">
+    <div class="loader-ring loader-ring-1"></div>
+    <div class="loader-ring loader-ring-2"></div>
+    <div class="loader-ring loader-ring-3"></div>
+    <div class="loader-ring loader-ring-4"></div>
+    <div class="loader-logo">
+      <i class="fas fa-graduation-cap"></i>
+    </div>
+    <div class="loader-text">EduAnalytics Pro</div>
+    <div class="loader-sub">Student Performance System</div>
+    <div class="loader-bar"><div class="loader-fill"></div></div>
+  </div>
+</div>
+
+<!-- ── SIDEBAR ── -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">
+      <div class="logo-icon"><i class="fas fa-graduation-cap"></i></div>
+      <div class="logo-text">
+        <span class="logo-title">EduAnalytics</span>
+        <span class="logo-sub">Pro</span>
+      </div>
+    </div>
+    <button class="sidebar-toggle" id="sidebarToggle"><i class="fas fa-bars"></i></button>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-group">
+      <span class="nav-label">Main</span>
+      <a href="#" class="nav-item active" data-page="dashboard">
+        <i class="fas fa-chart-pie"></i><span>Dashboard</span>
+        <div class="nav-indicator"></div>
+      </a>
+      <a href="#" class="nav-item" data-page="students">
+        <i class="fas fa-users"></i><span>Students</span>
+        <div class="nav-indicator"></div>
+      </a>
+      <a href="#" class="nav-item" data-page="marks">
+        <i class="fas fa-pen-to-square"></i><span>Marks Entry</span>
+        <div class="nav-indicator"></div>
+      </a>
+    </div>
+    <div class="nav-group">
+      <span class="nav-label">Analytics</span>
+      <a href="#" class="nav-item" data-page="analysis">
+        <i class="fas fa-chart-line"></i><span>Performance Analysis</span>
+        <div class="nav-indicator"></div>
+      </a>
+      <a href="#" class="nav-item" data-page="trends">
+        <i class="fas fa-arrow-trend-up"></i><span>Trend Tracker</span>
+        <div class="nav-indicator"></div>
+      </a>
+      <a href="#" class="nav-item" data-page="rankings">
+        <i class="fas fa-trophy"></i><span>Rankings</span>
+        <div class="nav-indicator"></div>
+      </a>
+    </div>
+    <div class="nav-group">
+      <span class="nav-label">Reports</span>
+      <a href="#" class="nav-item" data-page="reports">
+        <i class="fas fa-file-chart-column"></i><span>Reports</span>
+        <div class="nav-indicator"></div>
+      </a>
+      <a href="#" class="nav-item" data-page="settings">
+        <i class="fas fa-gear"></i><span>Settings</span>
+        <div class="nav-indicator"></div>
+      </a>
+    </div>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="sidebar-user">
+      <div class="user-avatar">A</div>
+      <div class="user-info"><span class="user-name">Admin</span><span class="user-role">System Manager</span></div>
+    </div>
+  </div>
+</aside>
+
+<!-- ── MAIN CONTENT ── -->
+<main class="main-content" id="mainContent">
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+      <div class="breadcrumb" id="breadcrumb"><i class="fas fa-chart-pie"></i> Dashboard</div>
+    </div>
+
+    <!-- ── LIVE NEON CLOCK ── -->
+    <div class="topbar-clock" id="topbarClock">
+      <div class="tc-display">
+        <span class="tc-seg" id="tc-h1">0</span><span class="tc-seg" id="tc-h2">0</span>
+        <span class="tc-colon" id="tc-colon">:</span>
+        <span class="tc-seg" id="tc-m1">0</span><span class="tc-seg" id="tc-m2">0</span>
+        <span class="tc-ampm" id="tc-ampm">AM</span>
+      </div>
+      <div class="tc-date" id="tc-date"></div>
+    </div>
+
+    <div class="topbar-right">
+      <div class="search-bar">
+        <i class="fas fa-search"></i>
+        <input type="text" id="globalSearch" placeholder="Search students…" />
+      </div>
+      <button class="icon-btn notification-btn">
+        <i class="fas fa-bell"></i>
+        <span class="badge">3</span>
+      </button>
+      <button class="btn btn-primary" id="quickAddBtn">
+        <i class="fas fa-plus"></i> Add Student
+      </button>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════ -->
+  <!-- PAGE: DASHBOARD -->
+  <!-- ═══════════════════════════════════ -->
+  <section class="page active" id="page-dashboard">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Academic Dashboard</h1>
+        <p class="page-subtitle">Real-time overview of student performance</p>
+      </div>
+      <div class="page-actions">
+        <select class="select-input" id="dashboardTerm">
+          <option value="all">All Terms</option>
+          <option value="Term 1">Term 1</option>
+          <option value="Term 2">Term 2</option>
+          <option value="Term 3">Term 3</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- KPI CARDS -->
+    <div class="kpi-grid" id="kpiGrid">
+      <div class="kpi-card kpi-blue">
+        <div class="kpi-icon"><i class="fas fa-users"></i></div>
+        <div class="kpi-body">
+          <div class="kpi-value" id="kpi-total">0</div>
+          <div class="kpi-label">Total Students</div>
+          <div class="kpi-trend up" id="kpi-total-trend"><i class="fas fa-arrow-up"></i> Active</div>
+        </div>
+        <div class="kpi-sparkline"><canvas id="sparkline1"></canvas></div>
+      </div>
+      <div class="kpi-card kpi-green">
+        <div class="kpi-icon"><i class="fas fa-star"></i></div>
+        <div class="kpi-body">
+          <div class="kpi-value" id="kpi-avg">0.0</div>
+          <div class="kpi-label">Class Average</div>
+          <div class="kpi-trend" id="kpi-avg-trend"><i class="fas fa-minus"></i> Stable</div>
+        </div>
+        <div class="kpi-sparkline"><canvas id="sparkline2"></canvas></div>
+      </div>
+      <div class="kpi-card kpi-purple">
+        <div class="kpi-icon"><i class="fas fa-trophy"></i></div>
+        <div class="kpi-body">
+          <div class="kpi-value" id="kpi-top">—</div>
+          <div class="kpi-label">Top Performer</div>
+          <div class="kpi-trend up" id="kpi-top-score"><i class="fas fa-crown"></i> Gold</div>
+        </div>
+        <div class="kpi-sparkline"><canvas id="sparkline3"></canvas></div>
+      </div>
+      <div class="kpi-card kpi-orange">
+        <div class="kpi-icon"><i class="fas fa-circle-exclamation"></i></div>
+        <div class="kpi-body">
+          <div class="kpi-value" id="kpi-at-risk">0</div>
+          <div class="kpi-label">At-Risk Students</div>
+          <div class="kpi-trend down" id="kpi-risk-pct"><i class="fas fa-triangle-exclamation"></i> Need Help</div>
+        </div>
+        <div class="kpi-sparkline"><canvas id="sparkline4"></canvas></div>
+      </div>
+    </div>
+
+    <!-- CHARTS ROW 1 -->
+    <div class="charts-row">
+      <div class="chart-card chart-lg">
+        <div class="chart-header">
+          <div>
+            <h3>Performance Overview</h3>
+            <p>Subject-wise average scores</p>
+          </div>
+          <div class="chart-actions">
+            <button class="chart-btn active" data-chart="bar">Bar</button>
+            <button class="chart-btn" data-chart="radar">Radar</button>
+          </div>
+        </div>
+        <div class="chart-body"><canvas id="subjectChart"></canvas></div>
+      </div>
+      <div class="chart-card chart-sm">
+        <div class="chart-header">
+          <div>
+            <h3>Grade Distribution</h3>
+            <p>Students per grade band</p>
+          </div>
+        </div>
+        <div class="chart-body"><canvas id="gradeDistChart"></canvas></div>
+      </div>
+    </div>
+
+    <!-- CHARTS ROW 2 -->
+    <div class="charts-row">
+      <div class="chart-card chart-sm">
+        <div class="chart-header">
+          <div><h3>Pass / Fail Rate</h3><p>Overall pass rate</p></div>
+        </div>
+        <div class="chart-body chart-doughnut-wrap"><canvas id="passFailChart"></canvas>
+          <div class="doughnut-center" id="passRateCenter">0%</div>
+        </div>
+      </div>
+      <div class="chart-card chart-lg">
+        <div class="chart-header">
+          <div><h3>Term Progress</h3><p>Average score across terms</p></div>
+        </div>
+        <div class="chart-body"><canvas id="termProgressChart"></canvas></div>
+      </div>
+    </div>
+
+    <!-- RECENT ACTIVITY TABLE -->
+    <div class="table-card">
+      <div class="table-header">
+        <h3>Recent Student Records</h3>
+        <a href="#" class="link" data-page="students">View All <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="table-responsive">
+        <table class="data-table" id="recentTable">
+          <thead>
+            <tr>
+              <th>Student</th>
+              <th>Class</th>
+              <th>Average</th>
+              <th>Grade</th>
+              <th>Trend</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="recentTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════ -->
+  <!-- PAGE: STUDENTS -->
+  <!-- ═══════════════════════════════════ -->
+  <section class="page" id="page-students">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Student Management</h1>
+        <p class="page-subtitle">Manage all student records</p>
+      </div>
+      <div class="page-actions">
+        <button class="btn btn-outline" id="importBtn"><i class="fas fa-file-import"></i> Import</button>
+        <button class="btn btn-primary" id="addStudentBtn"><i class="fas fa-plus"></i> Add Student</button>
+      </div>
+    </div>
+
+    <div class="filter-bar">
+      <div class="search-bar">
+        <i class="fas fa-search"></i>
+        <input type="text" id="studentSearch" placeholder="Search by name or ID…" />
+      </div>
+      <select class="select-input" id="filterClass">
+        <option value="">All Classes</option>
+      </select>
+      <select class="select-input" id="filterGrade">
+        <option value="">All Grades</option>
+        <option value="A+">A+</option>
+        <option value="A">A</option>
+        <option value="B">B</option>
+        <option value="C">C</option>
+        <option value="D">D</option>
+        <option value="F">F</option>
+      </select>
+      <button class="btn btn-ghost" id="clearFilters"><i class="fas fa-xmark"></i> Clear</button>
+    </div>
+
+    <div class="table-card">
+      <div class="table-responsive">
+        <table class="data-table" id="studentsTable">
+          <thead>
+            <tr>
+              <th><input type="checkbox" id="selectAll" /></th>
+              <th>ID</th>
+              <th>Student</th>
+              <th>Class</th>
+              <th>Average</th>
+              <th>Grade</th>
+              <th>Subjects</th>
+              <th>Trend</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="studentsTableBody"></tbody>
+        </table>
+      </div>
+      <div class="table-footer">
+        <span id="studentsCount">0 students</span>
+        <div class="pagination" id="pagination"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════ -->
+  <!-- PAGE: MARKS ENTRY -->
+  <!-- ═══════════════════════════════════ -->
+  <section class="page" id="page-marks">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Marks Entry</h1>
+        <p class="page-subtitle">Enter and update student marks</p>
+      </div>
+      <div class="page-actions">
+        <select class="select-input" id="marksTerm">
+          <option value="Term 1">Term 1</option>
+          <option value="Term 2">Term 2</option>
+          <option value="Term 3">Term 3</option>
+        </select>
+        <select class="select-input" id="marksClass">
+          <option value="">All Classes</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="marks-grid" id="marksGrid"></div>
+  </section>
+
+  <!-- ═══════════════════════════════════ -->
+  <!-- PAGE: PERFORMANCE ANALYSIS -->
+  <!-- ═══════════════════════════════════ -->
+  <section class="page" id="page-analysis">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Performance Analysis</h1>
+        <p class="page-subtitle">Deep dive into individual and group performance</p>
+      </div>
+      <div class="page-actions">
+        <select class="select-input" id="analysisStudent">
+          <option value="">Select a Student…</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="analysisContent">
+      <div class="empty-state">
+        <i class="fas fa-chart-line"></i>
+        <h3>Select a student to analyse</h3>
+        <p>Choose a student from the dropdown to view detailed performance analytics</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════ -->
+  <!-- PAGE: TRENDS -->
+  <!-- ═══════════════════════════════════ -->
+  <section class="page" id="page-trends">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Trend Tracker</h1>
+        <p class="page-subtitle">Identify academic performance trends over time</p>
+      </div>
+    </div>
+
+    <div class="charts-row">
+      <div class="chart-card chart-full">
+        <div class="chart-header">
+          <div><h3>Class Performance Trend</h3><p>Average score per term across all subjects</p></div>
+          <select class="select-input sm" id="trendSubject">
+            <option value="all">All Subjects</option>
+          </select>
+        </div>
+        <div class="chart-body"><canvas id="trendLineChart"></canvas></div>
+      </div>
+    </div>
+
+    <div class="charts-row">
+      <div class="chart-card chart-lg">
+        <div class="chart-header">
+          <div><h3>Student Score Heatmap</h3><p>Score distribution by subject and term</p></div>
+        </div>
+        <div class="chart-body"><canvas id="heatmapChart"></canvas></div>
+      </div>
+      <div class="chart-card chart-sm">
+        <div class="chart-header">
+          <div><h3>Improvement Leaders</h3><p>Most improved students</p></div>
+        </div>
+        <div id="improvementList" class="improvement-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════ -->
+  <!-- PAGE: RANKINGS -->
+  <!-- ═══════════════════════════════════ -->
+  <section class="page" id="page-rankings">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Student Rankings</h1>
+        <p class="page-subtitle">Performance leaderboard and honours</p>
+      </div>
+      <div class="page-actions">
+        <select class="select-input" id="rankingTerm">
+          <option value="all">All Terms</option>
+          <option value="Term 1">Term 1</option>
+          <option value="Term 2">Term 2</option>
+          <option value="Term 3">Term 3</option>
+        </select>
+        <select class="select-input" id="rankingClass">
+          <option value="">All Classes</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- TOP 3 PODIUM -->
+    <div class="podium-section" id="podiumSection"></div>
+
+    <!-- FULL RANKINGS TABLE -->
+    <div class="table-card">
+      <div class="table-header"><h3>Full Leaderboard</h3></div>
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Student</th>
+              <th>Class</th>
+              <th>Average</th>
+              <th>Grade</th>
+              <th>Subjects Passed</th>
+              <th>Badge</th>
+            </tr>
+          </thead>
+          <tbody id="rankingsTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════ -->
+  <!-- PAGE: REPORTS -->
+  <!-- ═══════════════════════════════════ -->
+  <section class="page" id="page-reports">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Reports</h1>
+        <p class="page-subtitle">Generate and export academic reports</p>
+      </div>
+    </div>
+
+    <div class="reports-grid">
+      <div class="report-card" id="reportCard1">
+        <div class="report-icon" style="background:var(--blue-soft)"><i class="fas fa-users" style="color:var(--blue)"></i></div>
+        <h3>Class Summary Report</h3>
+        <p>Full class performance summary with subject averages, grade distribution and pass rates.</p>
+        <button class="btn btn-primary" onclick="generateClassReport()"><i class="fas fa-download"></i> Generate PDF</button>
+      </div>
+      <div class="report-card">
+        <div class="report-icon" style="background:var(--green-soft)"><i class="fas fa-user" style="color:var(--green)"></i></div>
+        <h3>Individual Student Report</h3>
+        <p>Detailed report card for individual student including marks, grades and performance trend.</p>
+        <div style="display:flex;gap:8px;flex-direction:column">
+          <select class="select-input" id="reportStudent"></select>
+          <button class="btn btn-primary" onclick="generateStudentReport()"><i class="fas fa-download"></i> Generate PDF</button>
+        </div>
+      </div>
+      <div class="report-card">
+        <div class="report-icon" style="background:var(--purple-soft)"><i class="fas fa-chart-bar" style="color:var(--purple)"></i></div>
+        <h3>Analytics Report</h3>
+        <p>Comprehensive analytics including trends, comparisons and performance insights.</p>
+        <button class="btn btn-primary" onclick="generateAnalyticsReport()"><i class="fas fa-download"></i> Generate PDF</button>
+      </div>
+      <div class="report-card">
+        <div class="report-icon" style="background:var(--orange-soft)"><i class="fas fa-file-excel" style="color:var(--orange)"></i></div>
+        <h3>Export to CSV</h3>
+        <p>Export all student data and marks to CSV for use in Excel or other tools.</p>
+        <button class="btn btn-primary" onclick="exportCSV()"><i class="fas fa-file-csv"></i> Export CSV</button>
+      </div>
+    </div>
+
+    <!-- PRINT PREVIEW AREA -->
+    <div class="table-card" id="reportPreview" style="display:none">
+      <div class="table-header">
+        <h3>Report Preview</h3>
+        <button class="btn btn-ghost" onclick="document.getElementById('reportPreview').style.display='none'"><i class="fas fa-xmark"></i></button>
+      </div>
+      <div id="reportPreviewContent"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════ -->
+  <!-- PAGE: SETTINGS -->
+  <!-- ═══════════════════════════════════ -->
+  <section class="page" id="page-settings">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Settings</h1>
+        <p class="page-subtitle">Configure the system</p>
+      </div>
+    </div>
+
+    <div class="settings-grid">
+      <div class="settings-card">
+        <h3><i class="fas fa-school"></i> School Information</h3>
+        <div class="form-group">
+          <label>School Name</label>
+          <input type="text" class="form-input" id="settingSchoolName" value="Springfield Academy" />
+        </div>
+        <div class="form-group">
+          <label>Academic Year</label>
+          <input type="text" class="form-input" id="settingYear" value="2025–2026" />
+        </div>
+        <div class="form-group">
+          <label>Pass Mark (%)</label>
+          <input type="number" class="form-input" id="settingPassMark" value="50" min="0" max="100" />
+        </div>
+        <button class="btn btn-primary" onclick="saveSettings()"><i class="fas fa-save"></i> Save</button>
+      </div>
+
+      <div class="settings-card">
+        <h3><i class="fas fa-book"></i> Subjects</h3>
+        <div id="subjectsList"></div>
+        <div style="display:flex;gap:8px;margin-top:12px">
+          <input type="text" class="form-input" id="newSubject" placeholder="New subject name…" />
+          <button class="btn btn-primary" onclick="addSubject()"><i class="fas fa-plus"></i></button>
+        </div>
+      </div>
+
+      <div class="settings-card">
+        <h3><i class="fas fa-sliders"></i> Grading Scale</h3>
+        <div class="grade-scale" id="gradeScale"></div>
+      </div>
+
+      <div class="settings-card">
+        <h3><i class="fas fa-database"></i> Data Management</h3>
+        <p class="text-muted">Manage application data</p>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-top:12px">
+          <button class="btn btn-outline" onclick="loadSampleData()"><i class="fas fa-database"></i> Load Sample Data</button>
+          <button class="btn btn-outline" onclick="exportData()"><i class="fas fa-file-export"></i> Export Data (JSON)</button>
+          <button class="btn btn-danger" onclick="clearAllData()"><i class="fas fa-trash"></i> Clear All Data</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ═══════════════════════════════════ -->
+<!-- MODALS -->
+<!-- ═══════════════════════════════════ -->
+
+<!-- ADD/EDIT STUDENT MODAL -->
+<div class="modal-overlay" id="studentModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="studentModalTitle">Add Student</h2>
+      <button class="modal-close" onclick="closeModal('studentModal')"><i class="fas fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name *</label>
+          <input type="text" class="form-input" id="studentFirstName" placeholder="John" />
+        </div>
+        <div class="form-group">
+          <label>Last Name *</label>
+          <input type="text" class="form-input" id="studentLastName" placeholder="Doe" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Student ID</label>
+          <input type="text" class="form-input" id="studentId" placeholder="Auto-generated" readonly />
+        </div>
+        <div class="form-group">
+          <label>Class *</label>
+          <input type="text" class="form-input" id="studentClass" placeholder="e.g. Grade 10A" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Date of Birth</label>
+          <input type="date" class="form-input" id="studentDob" />
+        </div>
+        <div class="form-group">
+          <label>Gender</label>
+          <select class="form-input" id="studentGender">
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" class="form-input" id="studentEmail" placeholder="student@example.com" />
+      </div>
+      <div class="form-group">
+        <label>Parent/Guardian Name</label>
+        <input type="text" class="form-input" id="studentParent" placeholder="Parent name" />
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('studentModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveStudent()"><i class="fas fa-save"></i> Save Student</button>
+    </div>
+  </div>
+</div>
+
+<!-- MARKS ENTRY MODAL -->
+<div class="modal-overlay" id="marksModal">
+  <div class="modal modal-lg">
+    <div class="modal-header">
+      <h2 id="marksModalTitle">Enter Marks</h2>
+      <button class="modal-close" onclick="closeModal('marksModal')"><i class="fas fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Student</label>
+          <input type="text" class="form-input" id="marksStudentName" readonly />
+        </div>
+        <div class="form-group">
+          <label>Term</label>
+          <select class="form-input" id="marksTermSelect">
+            <option value="Term 1">Term 1</option>
+            <option value="Term 2">Term 2</option>
+            <option value="Term 3">Term 3</option>
+          </select>
+        </div>
+      </div>
+      <div id="marksInputGrid" class="marks-input-grid"></div>
+      <div class="marks-summary" id="marksSummary"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('marksModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveMarks()"><i class="fas fa-save"></i> Save Marks</button>
+    </div>
+  </div>
+</div>
+
+<!-- STUDENT DETAIL MODAL -->
+<div class="modal-overlay" id="studentDetailModal">
+  <div class="modal modal-xl">
+    <div class="modal-header">
+      <h2>Student Profile</h2>
+      <button class="modal-close" onclick="closeModal('studentDetailModal')"><i class="fas fa-xmark"></i></button>
+    </div>
+    <div class="modal-body" id="studentDetailContent"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     KINETIC PROFILE MODAL
+═══════════════════════════════════════════════════════ -->
+<div class="kp-overlay" id="kineticProfileModal">
+
+  <!-- Top controls bar -->
+  <div class="kp-topbar">
+    <div style="display:flex;align-items:center;gap:10px">
+      <span class="kp-topbar-label"><i class="fas fa-id-card"></i> Student Profile</span>
+      <span id="kpStableBadge" style="display:none" class="kp-stable-badge"><i class="fas fa-wave-square"></i> Stable</span>
+    </div>
+    <div class="kp-topbar-actions">
+      <button class="kp-topbar-btn" id="kpEditBtn" onclick="toggleKpEdit()"><i class="fas fa-pen"></i> Customize</button>
+      <button class="kp-topbar-btn kp-close-btn" onclick="closeKineticProfile()"><i class="fas fa-xmark"></i></button>
+    </div>
+  </div>
+
+  <!-- Edit panel (hidden by default) -->
+  <div class="kp-edit-panel" id="kpEditPanel">
+    <div class="kp-edit-title"><i class="fas fa-palette"></i> Customize Profile</div>
+    <div class="kp-edit-grid">
+      <div class="kp-edit-item">
+        <label>Wallpaper URL</label>
+        <input type="text" id="kpWallInput" placeholder="https://... image URL" />
+        <button onclick="applyKpWallpaper()"><i class="fas fa-image"></i> Apply</button>
+      </div>
+      <div class="kp-edit-item">
+        <label>Profile Picture URL</label>
+        <input type="text" id="kpPfpInput" placeholder="https://... image URL" />
+        <button onclick="applyKpPfp()"><i class="fas fa-user-circle"></i> Apply</button>
+      </div>
+      <div class="kp-edit-item">
+        <label>Display Name / Title</label>
+        <input type="text" id="kpNameInput" placeholder="e.g. The Blazing Bright" />
+        <button onclick="applyKpName()"><i class="fas fa-signature"></i> Apply</button>
+      </div>
+      <div class="kp-edit-item">
+        <label>Upload Wallpaper</label>
+        <input type="file" id="kpWallFile" accept="image/*" onchange="uploadKpWall(event)" />
+      </div>
+      <div class="kp-edit-item">
+        <label>Upload Profile Pic</label>
+        <input type="file" id="kpPfpFile" accept="image/*" onchange="uploadKpPfp(event)" />
+      </div>
+      <div class="kp-edit-item">
+        <label>Petal Color Theme</label>
+        <select id="kpPetalTheme" onchange="changeKpPetals(this.value)">
+          <option value="fire">🔥 Fire (Red/Orange)</option>
+          <option value="sakura">🌸 Sakura (Pink)</option>
+          <option value="ocean">🌊 Ocean (Blue/Teal)</option>
+          <option value="gold">✨ Gold</option>
+          <option value="purple">💜 Purple/Violet</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- VIDEO BG SECTION — rendered dynamically by JS based on stable status -->
+    <div id="kpVideoSection"></div>
+  </div>
+
+  <!-- THE KINETIC CARD -->
+  <div class="kp-canvas" id="kpCanvas">
+
+    <div class="kp-dot-overlay"></div>
+    <div class="kp-corner top-left"></div>
+    <div class="kp-corner bottom-right"></div>
+    <div class="kp-vignette"></div>
+
+    <!-- Scrolling BG text -->
+    <div class="kp-bg-text" id="kpBgText">STUDENT STUDENT STUDENT</div>
+
+    <!-- Petal canvas -->
+    <canvas id="kpPetalCanvas"></canvas>
+
+    <!-- Video background (Stable students only) — attributes set here for Chrome policy compliance -->
+    <video id="kpBgVideo" autoplay muted loop playsinline preload="auto"></video>
+
+    <!-- Laser scan on art window -->
+    <div class="kp-laser"></div>
+
+    <!-- LEFT PANEL -->
+    <section class="kp-left">
+      <div class="kp-quote-header" id="kpQuoteHeader">
+        <span id="kpQuoteText">Knowledge is the weapon that never rusts.</span>
+        <span class="kp-quote-jp" id="kpQuoteJp">知識は決して錆びない武器である</span>
+      </div>
+
+      <div class="kp-main-group">
+        <span class="kp-sub-label" id="kpSubLabel">ACADEMIC PROFILE</span>
+        <div class="kp-big-name" id="kpBigName">NAME</div>
+        <div class="kp-id-badge" id="kpIdBadge">STU-0000</div>
+
+        <!-- STATS CARD -->
+        <div class="kp-stats-card">
+          <div class="kp-stat-row">
+            <span class="kp-stat-label">Average</span>
+            <div class="kp-stat-bar-wrap">
+              <div class="kp-stat-bar"><div class="kp-stat-fill" id="kpStatAvg"></div></div>
+              <span class="kp-stat-val" id="kpStatAvgVal">—</span>
+            </div>
+          </div>
+          <div class="kp-stat-row">
+            <span class="kp-stat-label">GPA</span>
+            <div class="kp-stat-bar-wrap">
+              <div class="kp-stat-bar"><div class="kp-stat-fill kp-fill-purple" id="kpStatGpa"></div></div>
+              <span class="kp-stat-val" id="kpStatGpaVal">—</span>
+            </div>
+          </div>
+          <div class="kp-stat-row">
+            <span class="kp-stat-label">Pass Rate</span>
+            <div class="kp-stat-bar-wrap">
+              <div class="kp-stat-bar"><div class="kp-stat-fill kp-fill-green" id="kpStatPass"></div></div>
+              <span class="kp-stat-val" id="kpStatPassVal">—</span>
+            </div>
+          </div>
+          <div class="kp-stat-row">
+            <span class="kp-stat-label">Percentile</span>
+            <div class="kp-stat-bar-wrap">
+              <div class="kp-stat-bar"><div class="kp-stat-fill kp-fill-teal" id="kpStatPct"></div></div>
+              <span class="kp-stat-val" id="kpStatPctVal">—</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="kp-footer">
+        <p class="kp-footer-meta" id="kpFooterMeta">CLASS // GRADE</p>
+        <div class="kp-tag-pill" id="kpTagPill">STUDENT</div>
+      </div>
+    </section>
+
+    <!-- CENTER PANEL -->
+    <section class="kp-center">
+      <div class="kp-art-window">
+        <div class="kp-art-kanji" id="kpArtKanji">学</div>
+        <div class="kp-tech-overlay">
+          <span id="kpTechStatus">STATUS: ACTIVE</span>
+          <span id="kpTechClass">CLASS: —</span>
+          <div class="kp-pulse-bar"></div>
+        </div>
+      </div>
+
+      <!-- Profile picture as the "character render" -->
+      <div class="kp-char-root" id="kpCharLayer">
+        <div class="kp-pfp-wrap">
+          <img id="kpPfpImg" src="" alt="Profile" class="kp-pfp-img" onerror="this.style.display='none';document.getElementById('kpPfpInitials').style.display='flex'" />
+          <div class="kp-pfp-initials" id="kpPfpInitials"></div>
+          <div class="kp-pfp-ring"></div>
+          <div class="kp-pfp-ring kp-ring-2"></div>
+        </div>
+        <!-- Subject badges floating below -->
+        <div class="kp-subject-badges" id="kpSubjectBadges"></div>
+      </div>
+    </section>
+
+    <!-- RIGHT PANEL -->
+    <aside class="kp-right">
+      <div class="kp-pill-box" id="kpPillBox">STUDENT</div>
+
+      <div class="kp-vertical-wrap">
+        <span class="kp-v-title" id="kpVTitle">学生</span>
+        <span class="kp-v-sub">PROFILE</span>
+        <span class="kp-diamond">✦</span>
+        <span class="kp-v-sub" id="kpVGrade">GRADE</span>
+        <span class="kp-diamond" style="animation-delay:1s">✦</span>
+        <span class="kp-v-sub" id="kpVRank">RANK</span>
+      </div>
+
+      <div class="kp-right-footer">
+        <p class="kp-micro-jp" id="kpMicroJp">システム起動完了</p>
+      </div>
+    </aside>
+
+  </div><!-- /kp-canvas -->
+
+  <!-- ════ PORTFOLIO — scrolls below the kinetic card ════ -->
+  <div class="pf-scroll-hint" id="kpScrollHint">
+    <i class="fas fa-chevron-down"></i> Scroll down for full portfolio
+  </div>
+  <div id="kpPortfolio" style="width:100%;max-width:1140px;margin-top:4px;"></div>
+
+</div><!-- /kp-overlay -->
+
+<!-- TOAST CONTAINER -->
+<div id="toastContainer"></div>
+
+<!-- ══════════════════════════════════════════
+     LIQUID GLASS CLOCK — SVG Filters (hidden)
+     All filter/mask IDs prefixed with "gc-"
+     to avoid collision with existing SVGs.
+══════════════════════════════════════════ -->
+<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <!-- Shared displacement map images embedded inline per digit shape -->
+
+  <!-- 0 shape -->
+  <filter id="gc-f0" primitiveUnits="objectBoundingBox">
+    <feImage href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAAIHCAIAAAB1yDPhAAAACXBIWXMAAC4jAAAuIwF4pT92AAAGfUlEQVR42u3BMQEAAADCoPVP7WsIoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAeAMAAAAAAAAAAAAAAADgDcO0AAEAAIABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAeAMBRAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMCAAQABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" preserveAspectRatio="none" x="0" y="0" width="1" height="1" result="map"/>
+    <feGaussianBlur in="SourceGraphic" stdDeviation="0.012" result="blur"/>
+    <feColorMatrix in="blur" type="matrix" result="rc" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"/>
+    <feDisplacementMap in="rc" in2="map" scale="0.45" xChannelSelector="B" yChannelSelector="R" result="rd"/>
+    <feColorMatrix in="blur" type="matrix" result="gc" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0"/>
+    <feDisplacementMap in="gc" in2="map" scale="0.45" xChannelSelector="B" yChannelSelector="R" result="gd"/>
+    <feColorMatrix in="blur" type="matrix" result="bc" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0"/>
+    <feDisplacementMap in="bc" in2="map" scale="0.45" xChannelSelector="B" yChannelSelector="R" result="bd"/>
+    <feComposite in="rd" in2="gd" operator="arithmetic" k2="1" k3="1" result="rg"/>
+    <feComposite in="rg" in2="bd" operator="arithmetic" k2="1" k3="1"/>
+  </filter>
+  <mask id="gc-m0" maskContentUnits="objectBoundingBox">
+    <rect fill="white" x="0.09" y="0.09" width="0.82" height="0.82" rx="0.18"/>
+    <rect fill="black" x="0.22" y="0.22" width="0.56" height="0.56" rx="0.10"/>
+  </mask>
+
+  <!-- 1 shape -->
+  <filter id="gc-f1" primitiveUnits="objectBoundingBox">
+    <feImage href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAAIHCAIAAAB1yDPhAAAACXBIWXMAAC4jAAAuIwF4pT92AAABZUlEQVR42u3BMQEAAADCoPVP7WsIoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOANAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMCAAQABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" preserveAspectRatio="none" x="0" y="0" width="1" height="1" result="map"/>
+    <feGaussianBlur in="SourceGraphic" stdDeviation="0.012" result="blur"/>
+    <feColorMatrix in="blur" type="matrix" result="rc" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"/>
+    <feDisplacementMap in="rc" in2="map" scale="0.45" xChannelSelector="B" yChannelSelector="R" result="rd"/>
+    <feColorMatrix in="blur" type="matrix" result="gc" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0"/>
+    <feDisplacementMap in="gc" in2="map" scale="0.45" xChannelSelector="B" yChannelSelector="R" result="gd"/>
+    <feColorMatrix in="blur" type="matrix" result="bc" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0"/>
+    <feDisplacementMap in="bc" in2="map" scale="0.45" xChannelSelector="B" yChannelSelector="R" result="bd"/>
+    <feComposite in="rd" in2="gd" operator="arithmetic" k2="1" k3="1" result="rg"/>
+    <feComposite in="rg" in2="bd" operator="arithmetic" k2="1" k3="1"/>
+  </filter>
+  <mask id="gc-m1" maskContentUnits="objectBoundingBox">
+    <rect fill="white" x="0.36" y="0.09" width="0.28" height="0.82" rx="0.06"/>
+  </mask>
+
+  <!-- 2–9 digit masks — all use a simple rounded-rect clipping shape per digit glyph -->
+  <!-- 2 -->
+  <mask id="gc-m2" maskContentUnits="objectBoundingBox">
+    <rect fill="white" x="0.10" y="0.09" width="0.80" height="0.24" rx="0.08"/>
+    <rect fill="white" x="0.10" y="0.39" width="0.80" height="0.22" rx="0.08"/>
+    <rect fill="white" x="0.10" y="0.67" width="0.80" height="0.24" rx="0.08"/>
+    <rect fill="white" x="0.52" y="0.09" width="0.38" height="0.54" rx="0.08"/>
+    <rect fill="white" x="0.10" y="0.39" width="0.38" height="0.52" rx="0.08"/>
+  </mask>
+  <!-- 3 -->
+  <mask id="gc-m3" maskContentUnits="objectBoundingBox">
+    <rect fill="white" x="0.10" y="0.09" width="0.80" height="0.24" rx="0.08"/>
+    <rect fill="white" x="0.10" y="0.39" width="0.80" height="0.22" rx="0.08"/>
+    <rect fill="white" x="0.10" y="0.67" width="0.80" height="0.24" rx="0.08"/>
+    <rect fill="white" x="0.52" y="0.09" width="0.38" height="0.82" rx="0.08"/>
+  </mask>
+  <!-- 4 -->
+  <mask id="gc-m4" maskContentUnits="objectBoundingBox">
+    <rect fill="white" x="0.10" y="0.09" width="0.38" height="0.54" rx="0.08"/>
+    <rect fill="white" x="0.10" y="0.39" width="0.80" height="0.22" rx="0.08"/>
+    <rect fill="white" x="0.52" y="0.09" width="0.38" height="0.82" rx="0.08"/>
+  </mask>
+  <!-- 5 -->
+  <mask id="gc-m5" maskContentUnits="objectBoundingBox">
+    <rect fill="white" x="0.10" y="0.09" width="0.80" height="0.24" rx="0.08"/>
+    <rect fill="white" x="0.10" y="0.39" width="0.80" height="0.22" rx="0.08"/>
+    <rect fill="white" x="0.10" y="0.67" width="0.80" height="0.24" rx="0.08"/>
+    <rect fill="white" x="0.10" y="0.09" width="0.38" height="0.54" rx="0.08"/>
+    <rect fill="white" x="0.52" y="0.39" width="0.38" height="0.52" rx="0.08"/>
+  </mask>
+  <!-- 6 -->
+  <mask id="gc-m6" maskContentUnits="objectBoundingBox">
+    <rect fill="white" x="0.10" y="0.09" width="0.80" height="0.24" rx="0.08"/>
+    <rect fill="white" x="0.10" y="0.39" width="0.80" height="0.22" rx="0.08"/>
+    <rect fill="white" x="0.10" y="0.67" width="0.80" height="0.24" rx="0.08"/>
+    <rect fill="white" x="0.10" y="0.09" width="0.38" height="0.82" rx="0.08"/>
+    <rect fill="white" x="0.52" y="0.39" width="0.38" height="0.52" rx="0.08"/>
+  </mask>
+  <!-- 7 -->
+  <mask id="gc-m7" maskContentUnits="objectBoundingBox">
+    <rect fill="white" x="0.10" y="0.09" width="0.80" height="0.24" rx="0.08"/>
+    <rect fill="white" x="0.52" y="0.09" width="0.38" height="0.82" rx="0.08"/>
+  </mask>
+  <!-- 8 -->
+  <mask id="gc-m8" maskContentUnits="objectBoundingBox">
+    <rect fill="white" x="0.10" y="0.09" width="0.80" height="0.24" rx="0.08"/>
+    <rect fill="white" x="0.10" y="0.39" width="0.80" height="0.22" rx="0.08"/>
+    <rect fill="white" x="0.10" y="0.67" width="0.80" height="0.24" rx="0.08"/>
+    <rect fill="white" x="0.10" y="0.09" width="0.38" height="0.82" rx="0.08"/>
+    <rect fill="white" x="0.52" y="0.09" width="0.38" height="0.82" rx="0.08"/>
+  </mask>
+  <!-- 9 -->
+  <mask id="gc-m9" maskContentUnits="objectBoundingBox">
+    <rect fill="white" x="0.10" y="0.09" width="0.80" height="0.24" rx="0.08"/>
+    <rect fill="white" x="0.10" y="0.39" width="0.80" height="0.22" rx="0.08"/>
+    <rect fill="white" x="0.10" y="0.67" width="0.80" height="0.24" rx="0.08"/>
+    <rect fill="white" x="0.10" y="0.09" width="0.38" height="0.54" rx="0.08"/>
+    <rect fill="white" x="0.52" y="0.09" width="0.38" height="0.82" rx="0.08"/>
+  </mask>
+
+  <!-- separator dots -->
+  <mask id="gc-msep" maskContentUnits="objectBoundingBox">
+    <circle fill="white" cx="0.50" cy="0.30" r="0.13"/>
+    <circle fill="white" cx="0.50" cy="0.70" r="0.13"/>
+  </mask>
+</svg>
+
+<!-- JS -->
+<script src="js/data.js"></script>
+<script src="js/analytics.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/effects.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/reports.js"></script>
+<script src="js/portfolio.js"></script>
+<script src="js/kinetic-profile.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

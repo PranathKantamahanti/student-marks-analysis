@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+jspm_packages/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+credentials*.json
+secrets*.json
+
+# Build outputs
+build/
+dist/
+out/
+coverage/
+.cache/
+
+# Temporary and system files
+*.log
+*.tmp
+*.temp
+~$*
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.code-workspace
